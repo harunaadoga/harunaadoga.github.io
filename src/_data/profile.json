@@ -93,17 +93,6 @@
       ]
     },
     {
-      "role": "Systems Engineer and Lecturer",
-      "org": "Federal University of Lafia",
-      "place": "Nigeria",
-      "period": "2012 – 2020",
-      "summary": "Combined university teaching with running the institution's Linux estate.",
-      "points": [
-        "Designed and taught undergraduate and postgraduate curriculum in Linux systems administration, DevOps, distributed systems and infrastructure automation.",
-        "Managed the university's Linux server fleet using infrastructure-as-code."
-      ]
-    },
-    {
       "role": "Networks and Systems Engineer",
       "org": "Independent consultant",
       "place": "",
