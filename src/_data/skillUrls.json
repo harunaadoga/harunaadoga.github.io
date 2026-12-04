@@ -30,5 +30,6 @@
   "Grafana": "https://grafana.com",
   "MPI and OpenMP environments": "https://www.open-mpi.org/",
   "NFS with Kerberos": "https://web.mit.edu/kerberos/",
-  "AD, SSSD and LDAP": "https://sssd.io/"
+  "AD, SSSD and LDAP": "https://sssd.io/",
+  "RoCE": "https://networking-docs.nvidia.com/mlnxofedswum/24.10-5.1.6.1lts/rdma-over-converged-ethernet-roce"
 }
