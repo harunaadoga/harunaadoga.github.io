@@ -27,5 +27,8 @@
   "Python": "https://www.python.org",
   "Bash": "https://www.gnu.org/software/bash/",
   "Prometheus": "https://prometheus.io",
-  "Grafana": "https://grafana.com"
+  "Grafana": "https://grafana.com",
+  "MPI and OpenMP environments": "https://www.open-mpi.org/",
+  "NFS with Kerberos": "https://web.mit.edu/kerberos/",
+  "AD, SSSD and LDAP": "https://sssd.io/"
 }
