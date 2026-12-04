@@ -103,7 +103,7 @@ permalink: /about/
       {%- for g in profile.skills %}
       <div class="card reveal" style="--d: {{ loop.index0 * 50 }}ms">
         <h3 style="font-size: 1.15rem;">{{ g.group }}</h3>
-        <ul class="chips" style="padding-top: 6px;">{% for i in g.items %}<li class="chip">{{ i }}</li>{% endfor %}</ul>
+        <ul class="chips" style="padding-top: 6px;">{% for i in g.items %}<li class="chip">{% if skillUrls[i] %}<a href="{{ skillUrls[i] }}" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none;">{{ i }}</a>{% else %}{{ i }}{% endif %}</li>{% endfor %}</ul>
       </div>
       {%- endfor %}
     </div>
