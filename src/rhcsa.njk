@@ -56,6 +56,7 @@ permalink: /rhcsa/
         <li><strong>Watch the matching video</strong> if you get stuck.</li>
         <li><strong>Finish with the mock exam</strong> under timed conditions.</li>
       </ol>
+      <p class="muted" style="margin-top: 20px;">New to Linux? Start with the free book <a href="{{ base }}/books/the-linux-command-line.pdf" target="_blank" rel="noopener"><em>The Linux Command Line</em></a> by William Shotts. A copy is in the repo.</p>
     </div>
     <div class="reveal" style="--d: 120ms">
       <div class="callout">
@@ -69,10 +70,12 @@ permalink: /rhcsa/
       </div>
       <div class="callout" style="margin-top: 20px;">
         <p class="eyebrow">Exam versions</p>
+        <p>You choose the version when you book. Most skills are on both. These are the differences:</p>
         <dl class="deflist" style="grid-template-columns: 120px minmax(0, 1fr);">
-          <dt>RHEL 9</dt><dd>Adds the <em>Manage containers</em> objective (Podman).</dd>
-          <dt>RHEL 10</dt><dd>Adds <em>Manage software with Flatpak</em> instead.</dd>
+          <dt>RHEL 9</dt><dd>Also tests containers (Podman), set-GID directories for collaboration, diagnosing SELinux policy violations and MBR partitions. Do labs 01 to 10, and mock exam task 21a.</dd>
+          <dt>RHEL 10</dt><dd>Drops those. Adds Flatpak, RPM repositories as their own section and systemd timers. GPT disks only. Do labs 01 to 09 and 11, and mock exam task 21b.</dd>
         </dl>
+        <p style="margin-top: 16px;"><a href="https://www.youtube.com/watch?v=A8p1bZWebOI&t=44s" target="_blank" rel="noopener">▶ Watch what changed</a> · <a href="{{ base }}/docs/exam-objectives-v9.3.md" target="_blank" rel="noopener">RHEL 9.3 objectives</a></p>
       </div>
     </div>
   </div>
@@ -96,6 +99,9 @@ permalink: /rhcsa/
           <li><a class="chip" href="{{ base }}/exam_objectives/{{ o.slug }}/tasks.md" target="_blank" rel="noopener">Tasks</a></li>
           <li><a class="chip" href="{{ base }}/solutions/{{ o.slug }}/tasks.md" target="_blank" rel="noopener">Solutions</a></li>
           <li><a class="chip" href="https://www.youtube.com/watch?v={{ o.video }}&list={{ rhcsa.playlistId }}" target="_blank" rel="noopener">▶ Video</a></li>
+          {%- if o.slug in ["06-deploy-maintain", "11-flatpak"] %}
+          <li><a class="chip" href="{{ base }}/exam_objectives/{{ o.slug }}/tasks.md#extra-practice-no-video" target="_blank" rel="noopener">+ Extra practice</a></li>
+          {%- endif %}
         </ul>
       </li>
       {%- endfor %}
@@ -108,7 +114,7 @@ permalink: /rhcsa/
     <div class="reveal">
       <p class="eyebrow">The final test</p>
       <h2>A full mock exam.</h2>
-      <p class="lede">Twenty-one tasks across two servers in three hours, covering the exam objectives. The last task has a RHEL 9 version (containers) and a RHEL 10 version (Flatpak). Take it once you have finished the labs.</p>
+      <p class="lede">Twenty-one tasks across two servers in three hours, covering the exam objectives. The last task has a RHEL 9 version (containers) and a RHEL 10 version (Flatpak). Take it once you have finished the labs. When you finish, reboot both nodes and mark your work with the grading scripts that come with it.</p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="{{ base }}/mock-exam/exam.md" target="_blank" rel="noopener">Start the mock exam {{ icon("arrow") }}</a>
         <a class="btn btn--ghost" href="{{ base }}/mock-exam/setup.md" target="_blank" rel="noopener">Setup</a>
