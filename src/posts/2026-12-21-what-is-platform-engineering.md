@@ -1,6 +1,6 @@
 ---
-title: "What is platform engineering? A practical explanation from an HPC engineer"
-description: "What platform engineering really means, what a platform team builds, what the research says it delivers, and why HPC clusters were internal platforms long before the term existed."
+title: "Platform engineering: what it really means and why it matters"
+description: "What platform engineering really means, what a platform team builds, and what the research says it delivers."
 date: 2026-12-21
 topics: ["Platform engineering", "HPC"]
 ---
