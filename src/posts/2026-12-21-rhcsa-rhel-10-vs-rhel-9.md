@@ -1,17 +1,17 @@
 ---
-title: "RHCSA EX200 on RHEL 10: what changed from RHEL 9, and what to practise"
-description: "The RHCSA exam has a RHEL 10 version with new objectives. Exactly what was added, what was removed, and how to adjust your prep without starting over."
+title: "RHCSA EX200 on RHEL 10: what's new, what's removed, and what to study"
+description: "Preparing for the RHCSA EX200 on RHEL 10? What's new since the RHEL 9.3 objectives, what's removed, and how to adjust your prep, with free hands-on labs."
 date: 2026-12-21
 topics: ["RHCSA", "Linux"]
 ---
 
 If you started studying for the RHCSA on RHEL 9, there's a good chance you've seen that the exam now has a RHEL 10 version, and that the objectives changed with it.
 
-The short answer: most of the exam is the same. Users and groups, LVM, NFS and autofs, firewalld, SSH keys, boot targets, tuning profiles, SELinux contexts and booleans are all still there. Three things were added and four were taken out. You can cover the difference in a weekend.
+The short answer: most of the exam is the same. Users and groups, LVM, NFS and autofs, firewalld, SSH keys, boot targets, tuning profiles, SELinux contexts and booleans are all still there. Two skills are new, one existing skill moved into its own section, and four were taken out. You can cover the difference in a weekend.
 
 I went through the RHEL 9.3 objectives and the RHEL 10 ones line by line. This is the whole list.
 
-| Objective | RHEL 9 exam | RHEL 10 exam |
+| Objective | RHEL 9.3 exam | RHEL 10 exam |
 |---|---|---|
 | Flatpak repositories and packages | No | New |
 | systemd timer units | No, at and cron only | New |
@@ -34,7 +34,7 @@ flatpak install -y flathub org.mozilla.firefox
 flatpak list
 ```
 
-Watch for one thing: system-wide and per-user are different. Add `--user` and the remote and the app go into that user's home directory, not the whole system. If a task says "only for user X", that's your clue. Run it as that user, not as root, or the app ends up in the wrong place.
+Watch for one thing: system-wide and per-user are different. Add `--user` and the remote and the app go into that user's home directory, not the whole system. If a task says "only for user X", that's your clue. Run it as that user, not as root, or the app ends up in the wrong place. `flatpak list --user` and `flatpak list --system` show you where each app went.
 
 ### systemd timers
 
@@ -63,7 +63,7 @@ systemctl enable --now report.timer
 systemctl list-timers
 ```
 
-Enable the timer, not the service. And watch two traps: `Persistent=true` only works with `OnCalendar`, and a timer with only `OnUnitActiveSec` may never fire if the service has never run. If you're unsure what an `OnCalendar` value means, `systemd-analyze calendar '*-*-* 02:30:00'` shows the next time it will trigger.
+Enable the timer, not the service. And watch two traps: `Persistent=true` only works with `OnCalendar`, and a timer with only `OnUnitActiveSec` may never fire if the service has never run. If you're unsure what an `OnCalendar` value means, `systemd-analyze calendar '*-*-* 02:30:00'` shows the next time it will trigger. If the job didn't run, `journalctl -u report.service` tells you why.
 
 ### RPM repositories, now their own section
 
@@ -77,11 +77,7 @@ Configuring repositories and installing or removing packages was already on the 
 
 **"Diagnose and address routine SELinux policy violations."** That line is gone, but don't drop SELinux. You still need to switch modes, list and restore file contexts, manage port labels and use booleans. That's most day-to-day SELinux work anyway.
 
-**MBR partitions.** Partitioning is GPT only now:
-
-```bash
-parted /dev/sdb mklabel gpt
-```
+**MBR partitions.** Partitioning is GPT only now. [Lab 04](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/tree/main/exam_objectives/04-local-storage) walks through GPT partitions, LVM and swap from start to finish.
 
 ## What this means for your prep
 
@@ -91,7 +87,7 @@ If you were preparing for RHEL 9, keep everything you've learned. Add Flatpak an
 
 ## Practise it
 
-I keep a free set of [RHCSA labs on GitHub](https://github.com/harunaadoga/rhcsa-ex200-exam-labs), organised by the official objectives, with a video for every lab and a full mock exam with grading scripts. Everything above is covered:
+For everything in one place, start at my [RHCSA page](/rhcsa/). I keep a free set of [RHCSA labs on GitHub](https://github.com/harunaadoga/rhcsa-ex200-exam-labs), organised by the official objectives, with a video for every lab and a full mock exam with grading scripts. Everything above is covered:
 
 - [Lab 11](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/tree/main/exam_objectives/11-flatpak) for Flatpak, including installing for one user
 - [Lab 06](https://github.com/harunaadoga/rhcsa-ex200-exam-labs/tree/main/exam_objectives/06-deploy-maintain) for systemd timers, with the traps above
