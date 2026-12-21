@@ -43,6 +43,6 @@ Existing placement approaches mostly assumed one kind of host. There was little 
 
 ## Why it still matters to me
 
-I now run research computing infrastructure, where the same trade-off appears every day. GPUs, SmartNICs, fast fabrics and ordinary servers sit side by side, and the job is to put each workload where it runs best.
+The same trade-off shows up in research computing every day. GPUs, SmartNICs, fast fabrics and ordinary servers sit side by side, and the job is to put each workload where it runs best.
 
 The full thesis is [open access from the University of Glasgow](https://doi.org/10.5525/gla.thesis.84344).

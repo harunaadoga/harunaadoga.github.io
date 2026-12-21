@@ -95,12 +95,13 @@ sudo usermod -aG sshusers youruser
 
 ### Leave ciphers to crypto-policies
 
-On RHEL-family systems, ciphers, MACs and key exchange algorithms are set system-wide. Do not hand-write `Ciphers` lines. Check and set the policy instead:
+On RHEL-family systems, ciphers, MACs and key exchange algorithms are set system-wide. Do not hand-write `Ciphers` lines. Check the policy instead:
 
 ```bash
-update-crypto-policies --show
-sudo update-crypto-policies --set DEFAULT
+update-crypto-policies --show                       # DEFAULT on a fresh install
 ```
+
+To go one step further and disable SHA-1, follow [episode 3 of the series](https://github.com/harunaadoga/linux-server-hardening/tree/main/03-ssh). It sets the policy to `DEFAULT:NO-SHA1`.
 
 ## Verify what is actually in effect
 
